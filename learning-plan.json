@@ -1,0 +1,59 @@
+{
+  "day": "Day 1",
+  "stages": [
+    {
+      "stage": "data-复述问题",
+      "purpose": "data: 复述泰坦尼克问题与使用者，确认环境与数据入口",
+      "course_file": "course/zh-CN/day-01-prediction/01-problem.md",
+      "action": "用自己的话写一段不超过三十字的复述，圈出使用者、输入、输出和不能下的结论",
+      "expected_result": "复述包含：海事博物馆教育团队、真实乘客记录、幸存/未幸存分类、不能解释因果关系",
+      "stop_condition": "复述中出现空话或说不清使用者与输出时停止并求助",
+      "minutes": 15
+    },
+    {
+      "stage": "data-真实数据检查",
+      "purpose": "data: 从指定 Kaggle 页面下载 train.csv 并通过真实数据检查",
+      "course_file": "course/zh-CN/day-01-prediction/starter/README.md",
+      "action": "把 starter 复制到 student-work/day-01-titanic，放置 data/raw/train.csv，运行 python train.py --check-data",
+      "expected_result": "REAL DATA CHECK PASSED；rows: 891；survived_counts: {0: 549, 1: 342}",
+      "stop_condition": "检查失败时按 KAGGLE-DATA-GUIDE.md 顺序排查目录、文件名、解压层级，不生成替代数据",
+      "minutes": 25
+    },
+    {
+      "stage": "baseline-未修改起点",
+      "purpose": "baseline: 建立多数类基线并保存未修改起点",
+      "course_file": "course/zh-CN/day-01-prediction/starter/train.py",
+      "action": "运行 python -m pip install -r requirements.txt，再运行 python train.py，记录基线指标与预期 TODO 失败",
+      "expected_result": "多数类基线（DummyClassifier）分数可见，build_candidate 的 TODO 失败是预期起点",
+      "stop_condition": "出现导入错误、数据错误或文件损坏时先修环境，不跳过基线",
+      "minutes": 30
+    },
+    {
+      "stage": "candidate-完成候选模型",
+      "purpose": "candidate: 完成 build_candidate，加入固定随机种子的随机森林",
+      "course_file": "course/zh-CN/day-01-prediction/starter/tests/test_pipeline.py",
+      "action": "只修改 build_candidate 的最小范围，每次改动后运行 python -m unittest discover -s tests -v 和 python train.py",
+      "expected_result": "测试全部通过，train.py 输出候选模型指标（准确率、混淆矩阵、F1 等）",
+      "stop_condition": "想通过改数据划分、指标或测试来刷分数时停止",
+      "minutes": 45
+    },
+    {
+      "stage": "errors-打开失败案例",
+      "purpose": "errors: 检查留出乘客中的漏判和错误行，同条件比较基线与候选",
+      "course_file": "course/zh-CN/day-01-prediction/02-success-criteria.md",
+      "action": "打开 metrics.json 与 errors.csv，在相同数据划分和指标下比较两个方法，记录至少一个真实错误乘客行",
+      "expected_result": "能指出错误行号与相关特征，并能写出一条证据不支持的结论（如因果）",
+      "stop_condition": "编造乘客故事或把历史相关性写成因果时停止",
+      "minutes": 40
+    },
+    {
+      "stage": "finish-提交",
+      "purpose": "finish: 完成报告、三分钟 PPT、Day 1 独立仓库并邮件 URL",
+      "course_file": "course/zh-CN/day-01-prediction/08-submission.md",
+      "action": "完成 README.md、report.md、presentation.pptx、submission.json，建立 Day 1 独立 GitHub 仓库，学生本人发邮件",
+      "expected_result": "新同学只读 README 能复现全部命令；教师收到可打开的仓库 URL",
+      "stop_condition": "仓库包含大数据、密钥或小组无法解释的代码时停止",
+      "minutes": 25
+    }
+  ]
+}
